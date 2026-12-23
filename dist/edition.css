@@ -1,4 +1,4 @@
-@font-face{font-family:A;src:url(/anton.woff2)}@font-face{font-family:R;src:url(/reenie-beanie.woff2)}@font-face{font-family:M;src:url(/permanent-marker.woff2)}@font-face{font-family:H;src:url(/homemade-apple.woff2)}
+@font-face{font-family:A;src:url(anton.woff2)}@font-face{font-family:R;src:url(reenie-beanie.woff2)}@font-face{font-family:M;src:url(permanent-marker.woff2)}@font-face{font-family:H;src:url(homemade-apple.woff2)}
 :root{--p:#f4f3e9;--r:#e33429;--b:#1c1b1b}
 @view-transition{navigation:auto}
 ::view-transition-new(root){animation:wipe .48s cubic-bezier(.25,.8,.22,1)}

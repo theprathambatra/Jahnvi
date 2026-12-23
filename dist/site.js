@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const src=i=>'/p'+i+(i>=200&&i<=223?'.jpeg':'.png')
+const assetRoot=new URL('.',document.currentScript.src)
+const src=i=>new URL('p'+i+(i>=200&&i<=223?'.jpeg':'.png'),assetRoot).href
 if($(".hero")){
 function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}
 clock();setInterval(clock,15000)

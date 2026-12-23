@@ -8,14 +8,25 @@ const posters=projects.map(([name,type,,,ids],i)=>'<a class="poster poster'+i+'"
 const lyric='<blockquote class="lyric">“Does it ever drive you crazy?”<small>from one direction</small></blockquote>'
 const mail='<a class="envelope" aria-label="Email Jahnvi" href="'+email+'"><span>♥</span></a>'
 function write(path,title,content,active=0){
-let dir='dist'+path;fs.mkdirSync(dir,{recursive:true})
-fs.writeFileSync(dir+'index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jahnvi Kalia | ${title}</title><meta name="description" content="Jahnvi Kalia’s PR and communications portfolio, New Delhi. ${title}"><link rel="preload" href="/anton.woff2" as="font" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/edition.css">${active===0?'<link rel="preload" href="/coast-drive.webp" as="image"><link rel="preload" href="/portrait.png" as="image">':''}</head>
+const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jahnvi Kalia | ${title}</title><meta name="description" content="Jahnvi Kalia’s PR and communications portfolio, New Delhi. ${title}"><link rel="preload" href="/anton.woff2" as="font" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/edition.css">${active===0?'<link rel="preload" href="/coast-drive.webp" as="image"><link rel="preload" href="/portrait.png" as="image">':''}</head>
 <body id="top" class="pg${active}"><header><a href="/" class="sign">Jahnvi<sup>♡</sup></a><button aria-label="Menu" aria-expanded="false" aria-controls="menu" id="burger"><i></i><i></i><i></i></button></header>
 <dialog id="menu"><a href="/" class="sign">Jahnvi<sup>♡</sup></a><button class="close" aria-label="Close menu"><svg viewBox="0 0 80 44"><defs><pattern id="hatch" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="4" height="3" fill="currentColor"/></pattern></defs><path fill="url(#hatch)" d="M36 41Q-12 22 6 5Q20-5 32 10L28 22L35 23Z"/><path fill="url(#hatch)" transform="translate(80 0) scale(-1 1)" d="M36 41Q-12 22 6 5Q20-5 32 10L28 22L35 23Z"/></svg></button>
 <nav>${pages.map((p,i)=>'<a style="--i:'+i+'" href="'+links[i]+'" '+(active===i?'aria-current="page"':'')+'>'+p+'</a>').join('')}</nav><img src="/billie.jpg" alt="Billie Eilish at The O2" class="billie"><aside><a href="${email}">Mail ↗</a><a href="${phone}">Call ↗</a><a href="/Jahnvi-Kalia-Resume.pdf" target="_blank">Résumé ↗</a><span><a href="https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg">Billie / Raph_PH</a> · monochrome · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></aside></dialog>
 <main>${content}</main>${mail}
 <footer id="contact"><em id="bye">Have a story?</em><h2><a href="${email}">Let’s talk ↗</a></h2><a href="${email}">jahnvi.kalia17122001@gmail.com</a><a href="${phone}">+91 99109 17060</a><a href="#top">Back to top ↑</a><aside>${pages.map((p,i)=>'<a href="'+links[i]+'">'+p+'</a>').join('')}<span>© Jahnvi Kalia</span></aside></footer>
-<dialog id="zoom"><button class="close" aria-label="Close photo">×</button><img alt="Campaign detail"><div><button aria-label="Previous photo">←</button> <span></span> <button aria-label="Next photo">→</button></div></dialog><script src="/site.js"></script>${active===0?'<script src="/motion.js"></script>':''}</body></html>`)
+<dialog id="zoom"><button class="close" aria-label="Close photo">×</button><img alt="Campaign detail"><div><button aria-label="Previous photo">←</button> <span></span> <button aria-label="Next photo">→</button></div></dialog><script src="/site.js"></script>${active===0?'<script src="/motion.js"></script>':''}</body></html>`
+  // Emit the same page for both the standalone bundle and GitHub Pages.
+  // Resolve links against the current page, including nested case studies.
+  const up='../'.repeat(path.split('/').filter(Boolean).length)||'./'
+  for(const root of ['dist','.']){
+    const assets=root==='dist' ? up : up+'dist/'
+    const output=html.replace(/(href|src)="\/(?!\/)([^"]*)"/g,(_,attr,target)=>{
+      const file=/\.[a-z0-9]+$/i.test(target.split(/[?#]/)[0])
+      return attr+'="'+(file?assets:up)+target+'"'
+    })
+    fs.mkdirSync(root+path,{recursive:true})
+    fs.writeFileSync(root+path+'index.html',output)
+  }
 }
 const hire=`<a class="hire" href="${email}" aria-label="Hire your unfair advantage"><div aria-hidden="true">${'<span>hire your unfair advantage.</span>'.repeat(9)}</div><b>Hire</b><b>Your</b><b>Unfair</b><b>Advantage</b></a>`
 const intro=`<div class="intro" role="region" aria-label="Need money for my Porsche"><div class="intro-mask upper" aria-hidden="true"></div><div class="intro-mask lower" aria-hidden="true"></div><div class="intro-film" aria-hidden="true"><div class="intro-shot">${[1,2,3,4].map(n=>'<div class="intro-camera shot'+n+'"><img src="/coast-drive.webp" alt="" decoding="async" fetchpriority="high"></div>').join('')}</div>${['NEED','MONEY','FOR','MY','PORSCHE'].map(word=>'<div class="intro-frame"><strong>'+word+'</strong></div>').join('')}</div><button id="skip" aria-label="Skip opening animation">skip intro</button><button id="sound" aria-label="Unmute opening animation" aria-pressed="false">click to unmute</button></div><noscript><style>.intro{display:none!important}body:has(.intro){overflow:auto!important}.intro~.hero *{animation-play-state:running!important}</style></noscript>`
