@@ -27,9 +27,9 @@ body.played-film .hero :is(#photo,.ink){animation:none}
 .intro button:focus-visible{outline:1px solid currentColor;outline-offset:-5px}
 #skip{left:.5%;opacity:0}#skip:hover,#skip:focus-visible{opacity:1}@media(hover:none){#skip{opacity:.65}}#sound{right:.5%}
 body:has(.intro){overflow:hidden}
-#menu{padding:0 3vw;overflow:auto}#menu[open]{display:flex;align-items:center;animation:curtain .48s both}#menu .sign,#menu .close{position:absolute;top:2.4vh;color:var(--r);z-index:3}#menu .close{right:3vw;background:none}#menu svg{width:100%;stroke:none}#menu svg path{transition:translate .35s}#menu .close:hover path:first-of-type{translate:6px}#menu .close:hover path:last-of-type{translate:-6px}#menu nav{font-size:min(9vw,14.4svh);justify-content:start;line-height:1.035;height:auto;z-index:2}#menu nav a{position:relative;width:max-content;transition:padding .3s,color .3s;animation:rise .5s calc(.08s + var(--i)*.055s) both}nav a:before{content:'';position:absolute;top:40%;left:.05em;background:var(--r);width:.2em;height:.2em;border-radius:50%;opacity:0}nav a:is([aria-current],:hover,:focus-visible){padding-left:.36em;transform:none}nav a:is([aria-current],:hover,:focus-visible):before{opacity:1}.billie{position:absolute;right:5%;height:min(76svh,57vw);top:50%;transform:translateY(-50%);filter:grayscale(1) contrast(1.35);mix-blend-mode:lighten;mask-image:linear-gradient(transparent,#000 13%,#000 97%,transparent)}aside{font:clamp(11px,1vw,17px) monospace;display:flex;gap:2vw;align-items:center;text-transform:uppercase;flex-wrap:wrap}aside span{margin-left:auto}#menu aside{position:absolute;bottom:4vh;left:3%;right:3%}aside a:hover{text-decoration:underline}footer aside{margin-top:6vw}footer{background:var(--b);color:var(--p)}
+#menu{padding:0 3vw;overflow:auto}#menu[open]{display:flex;align-items:center;animation:curtain .48s both}#menu .sign,#menu .close{position:absolute;top:2.4vh;color:var(--r);z-index:3}#menu .close{right:3vw;background:none}#menu .close svg{width:100%;stroke:none}#menu .close svg path{transition:translate .35s}#menu .close:hover path:first-of-type{translate:6px}#menu .close:hover path:last-of-type{translate:-6px}#menu nav{font-size:min(9vw,14.4svh);justify-content:start;line-height:1.035;height:auto;z-index:2}#menu nav a{position:relative;width:max-content;transition:padding .3s,color .3s;animation:rise .5s calc(.08s + var(--i)*.055s) both}nav a:before{content:'';position:absolute;top:40%;left:.05em;background:var(--r);width:.2em;height:.2em;border-radius:50%;opacity:0}nav a:is([aria-current],:hover,:focus-visible){padding-left:.36em;transform:none}nav a:is([aria-current],:hover,:focus-visible):before{opacity:1}.billie{position:absolute;right:5%;height:min(76svh,57vw);top:50%;transform:translateY(-50%);filter:grayscale(1) contrast(1.35);mix-blend-mode:lighten;mask-image:linear-gradient(transparent,#000 13%,#000 97%,transparent)}aside{font:clamp(11px,1vw,17px) monospace;display:flex;gap:2vw;align-items:center;text-transform:uppercase;flex-wrap:wrap}aside span{margin-left:auto}#menu aside{position:absolute;bottom:4vh;left:3%;right:3%}aside a:hover{text-decoration:underline}footer aside{margin-top:6vw}footer{background:var(--b);color:var(--p)}
 @keyframes curtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.envelope{display:block;position:fixed;right:4vw;bottom:14vh;width:clamp(48px,5.3vw,108px);aspect-ratio:1.4;rotate:-10deg;background:linear-gradient(145deg,#ff6957,#b01c10 80%);border-radius:14%;box-shadow:inset 1px 2px 5px #fff7,inset -1px -2px 3px #6c0d07,1px 5px 6px #6112;z-index:10;transition:.4s;opacity:0;pointer-events:none}.envelope:before{position:absolute;content:'';inset:0;clip-path:polygon(0 0,100% 0,50% 65%);border-radius:15%;background:linear-gradient(#e72d21,#a31a13);transition:.4s;transform-origin:top}.envelope span{position:absolute;left:38%;top:31%;color:var(--p);text-shadow:0 2px 2px #6e1609;font:clamp(19px,2vw,32px) Arial}.envelope:hover{rotate:6deg;scale:1.13}.envelope:hover:before{transform:rotateX(160deg)}.envelope.show,.envelope:focus{opacity:1;pointer-events:auto}
+.envelope{display:block;position:fixed;right:4vw;bottom:14vh;width:clamp(48px,5.3vw,108px);aspect-ratio:1.4;rotate:-10deg;background:linear-gradient(145deg,#ff6957,#b01c10 80%);border-radius:14%;box-shadow:inset 1px 2px 5px #fff7,inset -1px -2px 3px #6c0d07,1px 5px 6px #6112;z-index:10;transition:.4s;opacity:0;pointer-events:none}.envelope:before{position:absolute;content:'';inset:0;clip-path:polygon(0 0,100% 0,50% 65%);border-radius:15%;background:linear-gradient(#e72d21,#a31a13);transition:.4s;transform-origin:top}.envelope span{position:absolute;width:25%;left:37%;top:34%;color:var(--p);filter:drop-shadow(0 2px 2px #6e1609)}.envelope:hover{rotate:6deg;scale:1.13}.envelope:hover:before{transform:rotateX(160deg)}.envelope.show,.envelope:focus{opacity:1;pointer-events:auto}
 .note,.lyric{margin:0;position:relative;min-height:96svh;display:grid;place-content:center;text-align:center;font:clamp(26px,3vw,58px)/1.75 H;padding:7vw 4%}.note blockquote{margin:0;rotate:-3deg;line-height:1.5}.note em{font:1.6em R}.note span{position:absolute;font:2vw M}.lyric{min-height:64vh}.lyric small{color:var(--b);text-transform:none;font:32px R}
 #person{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:12vh 5%;align-items:start}#person>div{position:sticky;top:40svh;text-align:right}#person h2{font-size:3.15vw;margin:0}#person p{font-size:clamp(16px,1.25vw,26px)}#person div a,.all,.wall a{font:15px monospace;text-transform:uppercase}#person section{display:grid;padding:36svh 0 32svh;gap:1.7vw}#person section a{font:5.5vw/1 A;text-transform:uppercase;color:var(--b);transition:color .2s}#person section a:hover{color:var(--r)}
 #proud{height:370svh;position:relative}.pin{height:100svh;overflow:hidden;position:sticky;top:0;display:grid;place-items:center}.pin h2{font-size:7vw;margin:0;text-align:center}.poster{display:block;background:var(--r);color:var(--p);padding:1.2em;box-shadow:0 10px 25px #33120d22;line-height:1.15}.poster span{display:block;overflow:hidden;aspect-ratio:1.55;background:var(--b)}.poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:grayscale(1) contrast(1.15);transition:.55s}.poster:hover img,.poster:focus img{filter:none;scale:1.07}.poster strong{font:clamp(24px,2.6vw,60px)/1.1 A;text-transform:uppercase}.poster small{font-size:clamp(10px,.95vw,18px)}.poster1,.poster2,.poster5{background:var(--b)}.poster2 img{object-position:center 54%}.pin .poster{position:absolute;top:50%;left:50%;width:min(36vw,62svh);visibility:hidden}.all{position:absolute;border:1px solid;padding:1em 2em;background:var(--p)}.all:hover{background:var(--r);color:var(--p)}
@@ -46,3 +46,40 @@ body:has(.intro){overflow:hidden}
 @media(max-width:720px){#menu nav{margin-top:-21svh}.billie{height:min(33svh,70vw);bottom:11vh}.hello{left:6%}form{left:111%}.wall div:nth-child(5){left:-1.95em}}
 @media(max-width:720px) and (orientation:landscape){.hello{font-size:11.7cqw;left:4%}form{left:auto}h1{font-size:10cqw}}
 @media(prefers-reduced-motion:reduce){.pin .poster{visibility:visible!important}.pin{padding:10vh 0}}
+
+/* Pen marks follow the text color, even on reversed cards and in dialogs. */
+svg.doodle{display:inline-block;width:1.5em;height:auto;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;overflow:visible;transition:transform .3s cubic-bezier(.2,.75,.3,1)}
+.sign .pen-heart{width:.94em;vertical-align:.26em;margin-left:.07em;transform:rotate(12deg);stroke-width:4}
+.envelope .pen-seal{display:block;width:100%;fill:currentColor;stroke:none}
+.base .pen-down,.wall .pen-down,footer .pen-up{width:1.36em}
+.base a{white-space:nowrap}
+.poster .pen-jump{width:1.1em;vertical-align:.02em}
+.pen-forward,.pen-back{width:1.95em}
+.next .pen-forward{width:1.25em;vertical-align:.06em}
+#menu aside .doodle,.link .pen-page{width:1.25em}
+#menu aside .pen-plane{width:2.2em;stroke-width:4}
+footer h2 .pen-plane{width:1.32em;vertical-align:.08em;color:var(--r);stroke-width:2.6}
+#spin .pen-spin{width:1.32em}
+.note span .doodle{width:1em}
+.note span .pen-star,.note span .pen-spark{width:.85em}
+#zoom button{min-width:44px;min-height:44px;display:grid;place-items:center}
+#zoom .pen-cross{width:.68em}
+#zoom div .doodle{width:1.3em}
+.reel small{padding-inline:5vw;line-height:1.45}
+@media(max-width:420px){.base a{font-size:clamp(8px,2.4vw,10px)}.base .pen-down{width:1.2em}}
+@media(prefers-reduced-motion:no-preference){
+ a:is(:hover,:focus-visible) .pen-jump{transform:translate(9%,-10%) rotate(-6deg)}
+ a:is(:hover,:focus-visible) .pen-plane{transform:translate(7%,-10%) rotate(-5deg)}
+ :is(a,button):is(:hover,:focus-visible) .pen-forward{transform:translateX(12%)}
+ :is(a,button):is(:hover,:focus-visible) .pen-back{transform:translateX(-12%)}
+ a:is(:hover,:focus-visible) .pen-down{transform:translateY(14%)}
+ a:is(:hover,:focus-visible) .pen-up{transform:translateY(-14%)}
+ a:is(:hover,:focus-visible) .pen-heart{transform:rotate(-9deg) scale(1.12)}
+ :is(a,button):is(:hover,:focus-visible) :is(.pen-page,.pen-phone,.pen-cross){transform:rotate(-12deg)}
+ #spin:is(:hover,:focus-visible) .pen-spin{transform:rotate(65deg)}
+ #spin:active .pen-spin{transform:rotate(215deg)}
+}
+.reel-nav{display:flex;align-items:center;justify-content:center;gap:1rem}
+.reel-nav button{width:58px;height:44px;display:grid;place-items:center;font-size:20px}
+.reel-nav button:disabled{opacity:.35;cursor:default}
+.reel-nav button:enabled:hover{color:var(--r)}

@@ -185,7 +185,19 @@ if(track){
  const n=track.children.length
  let down=false,lastX=0,dist=0,speed=0,frame=0
  const width=()=>track.children[1].offsetLeft-track.children[0].offsetLeft
- const update=()=>{$('#counter').textContent=String(Math.round(track.scrollLeft/width())+1).padStart(2,'0')+' / '+n}
+ const controls=all('.reel-nav button')
+ const update=()=>{
+  const current=Math.max(0,Math.min(n-1,Math.round(track.scrollLeft/width())))
+  $('#counter').textContent=String(current+1).padStart(2,'0')+' / '+n
+  controls[0].disabled=current===0
+  controls[1].disabled=current===n-1
+ }
+ function moveFrame(direction){
+  cancelAnimationFrame(frame)
+  track.scrollTo({left:width()*(Math.round(track.scrollLeft/width())+direction),behavior:motion?'smooth':'instant'})
+ }
+ controls.forEach((b,i)=>b.onclick=()=>moveFrame(i?1:-1))
+ addEventListener('resize',update)
  track.onscroll=update;update()
  track.ondragstart=e=>e.preventDefault()
  track.onpointerdown=e=>{if(e.pointerType==='touch')return;cancelAnimationFrame(frame);down=true;lastX=e.clientX;speed=dist=0}
@@ -195,7 +207,7 @@ if(track){
  addEventListener('pointerup',release);addEventListener('pointercancel',release)
  track.addEventListener('click',e=>{if(dist>4&&e.detail&&e.pointerType!=='touch')e.stopPropagation()},true)
  track.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&((e.deltaY>0&&track.scrollLeft+track.clientWidth<track.scrollWidth-2)||(e.deltaY<0&&track.scrollLeft>1))){e.preventDefault();track.scrollLeft+=e.deltaY}}
- addEventListener('keydown',e=>{if(!$('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();track.scrollBy({left:width()*(e.key==='ArrowRight'?1:-1),behavior:motion?'smooth':'instant'})}})
+ addEventListener('keydown',e=>{if(!$('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveFrame(e.key==='ArrowRight'?1:-1)}})
 }
 if($('#spin')){
  const groups=[['A pet brand','An airline','A fashion label','A bookstore','A coffee shop'],['a midnight launch','a pop-up studio','a city treasure hunt','a blind tasting','a radio show'],['first-time flyers','dog parents','college friends','brides-to-be','night owls']]

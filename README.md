@@ -17,6 +17,7 @@ Open [localhost:8000](http://localhost:8000/). Press Escape to skip the opening 
 ## Edit and rebuild
 
 - `build.cjs` generates the main pages and six project pages.
+- `doodles.cjs` holds the hand-drawn SVG icons used by the page generator.
 - `hero.html` contains the homepage portrait and greeting.
 - `projects.js` contains project descriptions and image references.
 - `dist/` contains the ready-to-serve website, including the original CSS, browser scripts, photos, fonts, license files and résumé. Keep this directory when rebuilding.
